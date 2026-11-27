@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Customer;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +17,26 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::query()->firstOrCreate(
+            ['username' => 'admin'],
+            [
+                'full_name' => 'LeanTech Administrator',
+                'email' => 'admin@leantech.test',
+                'password' => env('ADMIN_PASSWORD', 'password'),
+            ],
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ([
+            ['name' => 'LT75 Mechanical Keyboard', 'price' => 6499.00, 'stock_quantity' => 12],
+            ['name' => 'Aurora Linear Switch Set', 'price' => 1299.00, 'stock_quantity' => 35],
+            ['name' => 'Lavender PBT Keycaps', 'price' => 2199.00, 'stock_quantity' => 18],
+        ] as $product) {
+            Product::query()->firstOrCreate(['name' => $product['name']], $product);
+        }
+
+        Customer::query()->firstOrCreate(
+            ['email' => 'customer@example.test'],
+            ['full_name' => 'Walk-in Demo Customer', 'phone' => '09171234567'],
+        );
     }
 }

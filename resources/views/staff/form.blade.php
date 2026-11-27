@@ -1,0 +1,7 @@
+@extends('layouts.pos')
+@section('title', $staff->exists ? 'Edit staff' : 'Add staff')
+@section('content')
+<section class="form-panel"><form class="pos-form" method="POST" enctype="multipart/form-data" action="{{ $staff->exists ? route('staff.update', $staff) : route('staff.store') }}">@csrf @if($staff->exists)@method('PUT')@endif
+<div class="form-grid"><label>Full name<input name="full_name" value="{{ old('full_name', $staff->full_name) }}" required maxlength="100"></label><label>Username<input name="username" value="{{ old('username', $staff->username) }}" required maxlength="50" pattern="[A-Za-z0-9_-]+"></label><label class="span-2">Email <small>Optional</small><input type="email" name="email" value="{{ old('email', $staff->email) }}"></label><label>Password @if($staff->exists)<small>Leave blank to keep current password</small>@endif<input type="password" name="password" {{ $staff->exists ? '' : 'required' }} autocomplete="new-password"></label><label>Confirm password<input type="password" name="password_confirmation" {{ $staff->exists ? '' : 'required' }} autocomplete="new-password"></label><label class="span-2">Avatar <small>Optional image; maximum 2 MB</small><input type="file" name="avatar" accept="image/jpeg,image/png,image/gif,image/webp"></label></div>
+<div class="form-actions"><a class="button" href="{{ route('staff.index') }}">Cancel</a><button class="button button-primary">{{ $staff->exists ? 'Save changes' : 'Create account' }}</button></div></form></section>
+@endsection
