@@ -17,7 +17,7 @@
         <label class="check-field"><input type="checkbox" name="remember" value="1"> Keep me signed in</label>
         <button class="button button-primary" type="submit">Sign in to POS</button>
     </form>
-    <p class="login-hint">Demo: <code>admin</code> / <code>password</code></p>
+    <p class="login-hint">Use your assigned staff credentials.</p>
 </main>
 </body>
 </html>
